@@ -39,11 +39,12 @@ const createMatrixKey = (
   rowIndex: number,
   keyIndex: number,
   row: { start: number; length: number; offset?: number },
-  matrixSpacing: number,
+  spacingX: number,
+  spacingY: number,
 ): KeyPlacement => ({
   pos: {
-    x: (row.start + keyIndex) * matrixSpacing + (row.offset ?? 0),
-    y: rowIndex * matrixSpacing,
+    x: (row.start + keyIndex) * spacingX + (row.offset ?? 0),
+    y: rowIndex * spacingY,
   },
   rot: 0,
 });
@@ -77,7 +78,9 @@ function buildLayout(config: KeyboardConfig): KeyPlacement[] {
     throw new Error('rowLayout must be defined and non-empty. All profiles must use the unified rowLayout system.');
   }
 
-  const matrixSpacing = config.layout.matrix.spacing;
+  const { spacing, spacingX, spacingY } = config.layout.matrix;
+  const effSpacingX = spacingX ?? spacing;
+  const effSpacingY = spacingY ?? spacing;
 
   const matrixKeysWithAnchor = pipe(
     rowLayout,
@@ -86,11 +89,11 @@ function buildLayout(config: KeyboardConfig): KeyPlacement[] {
     A.chain(({ row, rowIndex }) =>
       pipe(
         A.makeBy(row.length, (keyIndex) => ({
-          key: createMatrixKey(rowIndex, keyIndex, row, matrixSpacing),
+          key: createMatrixKey(rowIndex, keyIndex, row, effSpacingX, effSpacingY),
           isAnchor: row.thumbAnchor === row.start + keyIndex,
           anchorOffset: {
-            x: (row.start + keyIndex) * matrixSpacing + (row.offset ?? 0),
-            y: rowIndex * matrixSpacing,
+            x: (row.start + keyIndex) * effSpacingX + (row.offset ?? 0),
+            y: rowIndex * effSpacingY,
           },
         })),
       ),

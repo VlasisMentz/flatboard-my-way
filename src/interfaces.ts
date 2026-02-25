@@ -16,7 +16,12 @@ export interface RowLayoutItem {
 
 export interface MatrixConfig {
   rowLayout: RowLayoutItem[];
+  /** Spacing in mm for both axes. Overridden by spacingX / spacingY when set. */
   spacing: number;
+  /** Column spacing (X). Defaults to spacing when not set. */
+  spacingX?: number;
+  /** Row spacing (Y). Defaults to spacing when not set. Use to bring rows closer without changing width. */
+  spacingY?: number;
 }
 
 export interface LayoutConfig {
