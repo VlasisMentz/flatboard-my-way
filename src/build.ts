@@ -58,6 +58,21 @@ const createOutputFile = (fileName: string, modelGeometry: ScadObject) => ({
   modelGeometry,
 });
 
+/** Fix scad-js polygon serialization: points are flattened but OpenSCAD expects [[x,y],...]. */
+function fixPolygonPointsInScad(scadContent: string): string {
+  return scadContent.replace(
+    /polygon\(points = \[([^\]]+)\], paths = undef, convexity = (\d+)\)/g,
+    (_, flatList, convexity) => {
+      const numbers = flatList.split(',').map((s: string) => parseFloat(s.trim()));
+      const points: string[] = [];
+      for (let i = 0; i < numbers.length; i += 2) {
+        points.push(`[${numbers[i]},${numbers[i + 1]}]`);
+      }
+      return `polygon(points = [${points.join(', ')}], paths = undef, convexity = ${convexity})`;
+    },
+  );
+}
+
 function getTimestampHash(): string {
   const now = new Date();
   const timestamp = now.getTime().toString(36);
@@ -83,7 +98,9 @@ export function build(generateStlFiles = false, profileName: string, isDevMode =
 
   const fileWritePromises = outputFiles.map(async (file) => {
     const scadPath = `${outputDir}/${file.fileName}.scad`;
-    writeFileSync(scadPath, file.modelGeometry.serialize({ $fn: OPENSCAD_RESOLUTION }));
+    let scadContent = file.modelGeometry.serialize({ $fn: OPENSCAD_RESOLUTION });
+    scadContent = fixPolygonPointsInScad(scadContent);
+    writeFileSync(scadPath, scadContent);
 
     const createdFiles = [scadPath];
 

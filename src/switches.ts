@@ -10,6 +10,14 @@ export const SWITCH_SPECS = {
         inner: 13.8,
         outer: 15.0,
       },
+      hotswapCutout: {
+        height: 1.5,
+        startHeight: 2.6,
+        inner: 14.0,
+        outer: 15.5,
+        pocketDepth: 2.5,
+        pocketSize: 12,
+      },
       plate: {
         thickness: 1.6,
         totalThickness: 8.0,

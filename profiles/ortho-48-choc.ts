@@ -18,6 +18,7 @@ export const profile = {
   },
   switch: {
     type: 'choc',
+    hotswap: true,
   },
   enclosure: {
     plate: {

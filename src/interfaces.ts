@@ -34,11 +34,16 @@ export interface LayoutConfig {
 
 export interface SwitchConfig {
   type: 'choc' | 'mx';
+  hotswap?: boolean;
   cutout: {
     inner: number;
     outer: number;
     height: number;
     startHeight: number;
+    /** When hotswap: recess depth below plate for socket (mm). */
+    pocketDepth?: number;
+    /** When hotswap: square pocket size (mm). */
+    pocketSize?: number;
   };
   plate: {
     thickness: number;
@@ -152,6 +157,17 @@ export interface SwitchSpec {
       height: number;
       startHeight: number;
     };
+    /** When present, used as cutout dimensions when profile sets switch.hotswap: true */
+    hotswapCutout?: {
+      inner: number;
+      outer: number;
+      height: number;
+      startHeight: number;
+      /** Recess below plate for socket housing (mm). When set, pocket cutouts are generated. */
+      pocketDepth?: number;
+      /** Square pocket size (mm). Defaults to outer + 1. */
+      pocketSize?: number;
+    };
     plate: {
       thickness: number;
       totalThickness: number;
@@ -189,6 +205,7 @@ export interface ParameterProfile {
   };
   switch?: {
     type?: 'choc' | 'mx';
+    hotswap?: boolean;
   };
   thumb?: {
     cluster?: {
