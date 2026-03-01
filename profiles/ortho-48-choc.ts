@@ -1,8 +1,8 @@
-import type { ParameterProfile } from '../src/interfaces.js';
+import type { ParameterProfile } from "../src/interfaces.js";
 
 export const profile = {
   layout: {
-    mode: 'single',
+    mode: "single",
     matrix: {
       rowLayout: [
         { start: 0, length: 12, offset: 0 },
@@ -17,7 +17,17 @@ export const profile = {
     baseDegrees: 0.0,
   },
   switch: {
-    type: 'choc',
+    type: "choc",
+    hotswap: {
+      enabled: true,
+      // tolerance knob (start here)
+      slopXY: 0.35,
+
+      // optional tuning:
+      // depth: 2.8,
+      // mainW: 14.6,
+      // mainH: 6.6,
+    },
   },
   enclosure: {
     plate: {
@@ -30,16 +40,16 @@ export const profile = {
     },
     connectors: [
       {
-        type: 'usbC',
+        type: "usbC",
         enabled: true,
-        face: 'top',
+        face: "top",
         position: 0.08,
         clearance: 0.2,
       },
       {
-        type: 'powerButton',
+        type: "powerButton",
         enabled: true,
-        face: 'bottom',
+        face: "bottom",
         position: 0.1,
         clearance: 0.2,
       },
